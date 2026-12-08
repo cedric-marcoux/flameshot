@@ -11,6 +11,10 @@
 
 ## How to use it
 
+<p align="center">
+  <img src="data/img/preview/tornEdgeButton.png" alt="Flameshot toolbar with the new Torn edge button, right after Invert" />
+</p>
+
 1. Take a capture as usual (`flameshot gui`) and select the area.
 2. Click the **Torn edge** button (a sheet of paper with a torn bottom, right after *Invert*),
    or press **E**.
