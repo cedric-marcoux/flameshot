@@ -1,3 +1,49 @@
+# This fork: "Torn edge" tool for Flameshot
+
+> **What this fork adds:** a **Torn edge** tool, like the *Torn edge* effect of
+> [Greenshot](https://getgreenshot.org/). The capture looks like a piece of paper torn out
+> of the screen: its four sides are cut into irregular teeth and it casts a soft shadow.
+> Everything around the paper is transparent, so the result can be pasted on any background.
+
+<p align="center">
+  <img src="data/img/preview/tornEdge.png" alt="A capture with the torn edge effect, pasted on a light and on a dark background" />
+</p>
+
+## How to use it
+
+1. Take a capture as usual (`flameshot gui`) and select the area.
+2. Click the **Torn edge** button (a sheet of paper with a torn bottom, right after *Invert*),
+   or press **E**.
+   - It is a **toggle**: the button stays highlighted and the effect is shown **live** around
+     the selection, following it when you move or resize it. Click it again (or press E) to
+     remove it.
+   - Your current drawing tool stays selected: you can keep annotating.
+3. **Copy**, **Save**, **Open with** or **Pin**: the exported image has the torn edge, exactly
+   as previewed.
+
+## What the effect does
+
+| | |
+|---|---|
+| Teeth | on all four sides, up to 12 px deep, one every 10 to 20 px |
+| Same size, same teeth | the teeth only depend on the size of the selection, so the preview does not flicker and the export matches it |
+| Shadow | soft, 60 % black, 5 px towards the bottom-right |
+| Around the paper | transparent (PNG alpha) |
+| HiDPI | all values scale with the screen's device pixel ratio |
+
+## Where it is
+
+- Branch **`torn-edge`**, based on the official **v14.0.0** tag, in one commit on top of it.
+- Code: `src/utils/tornedge.{h,cpp}` (rendering), `src/tools/tornedge/` (the tool), plus small
+  changes in `CaptureContext` (the export applies the effect) and `CaptureWidget` (toggle and
+  live preview). French translation included.
+- Build it like upstream Flameshot: see [Compilation](#compilation) below.
+
+Not affiliated with the Flameshot project or with Greenshot. Same license as Flameshot (GPLv3).
+The original Flameshot README follows.
+
+---
+
 <div align="center">
   <p>
     <h1>
