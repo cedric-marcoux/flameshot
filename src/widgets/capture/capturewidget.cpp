@@ -15,6 +15,7 @@
 #include "core/flameshot.h"
 #include "core/qguiappcurrentscreen.h"
 #include "tools/copy/copytool.h"
+#include "utils/tornedge.h"
 #include "utils/abstractlogger.h"
 #include "utils/screengrabber.h"
 #include "utils/screenshotsaver.h"
@@ -775,6 +776,9 @@ void CaptureWidget::paintEvent(QPaintEvent* paintEvent)
         painter.restore();
     // draw inactive region
     drawInactiveRegion(&painter);
+    if (m_context.tornEdge) {
+        drawTornEdge(&painter);
+    }
 
     if (!isActiveWindow()) {
         drawErrorMessage(
@@ -1352,6 +1356,10 @@ void CaptureWidget::initSelection()
         updateCursor();
         updateSizeIndicator();
         OverlayMessage::pop();
+        // the effect reaches past the area Qt repaints for a moved child
+        if (m_context.tornEdge) {
+            update();
+        }
     });
     connect(m_selection, &SelectionWidget::geometrySettled, this, [this]() {
         if (m_selection->isVisibleTo(this)) {
@@ -1390,6 +1398,14 @@ void CaptureWidget::initSelection()
 void CaptureWidget::setState(CaptureToolButton* b)
 {
     if (!b) {
+        return;
+    }
+
+    // A toggle, not a drawing tool: the current tool stays selected.
+    if (b->tool()->type() == CaptureTool::TYPE_TORN_EDGE) {
+        b->tool()->pressed(m_context);
+        b->setColor(m_context.tornEdge ? m_contrastUiColor : m_uiColor);
+        update();
         return;
     }
 
@@ -2067,6 +2083,42 @@ void CaptureWidget::drawErrorMessage(const QString& msg, QPainter* painter)
         painter->setPen(textColor);
         painter->drawText(textRect, msg);
     }
+}
+
+// Live preview of the torn edge: between the teeth the exported image is
+// transparent, so they get the same dark overlay as outside the selection;
+// then the shadow. The shadow only depends on the selection size, so it is
+// computed again only when that changes.
+void CaptureWidget::drawTornEdge(QPainter* painter)
+{
+    if (!m_selection->isVisible()) {
+        return;
+    }
+    const QRect r = m_selection->geometry().normalized();
+    const qreal dpr = m_context.screenshot.devicePixelRatio();
+    const QSize deviceSize(qRound(r.width() * dpr), qRound(r.height() * dpr));
+    if (deviceSize.isEmpty()) {
+        return;
+    }
+    if (m_tornEdgeSize != deviceSize) {
+        m_tornEdgeSize = deviceSize;
+        m_tornEdgeCache = TornEdge::overlay(deviceSize, dpr);
+    }
+    const qreal margin = TornEdge::margin(dpr) / dpr;
+    painter->setClipping(false);
+
+    QPainterPath gaps;
+    gaps.addRect(QRectF(QPointF(0, 0), QSizeF(deviceSize)));
+    gaps = gaps.subtracted(TornEdge::outline(deviceSize, dpr));
+    painter->save();
+    painter->translate(r.topLeft());
+    painter->scale(1 / dpr, 1 / dpr);
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->fillPath(gaps, QColor(0, 0, 0, m_opacity));
+    painter->restore();
+
+    painter->drawImage(QPointF(r.left() - margin, r.top() - margin),
+                       m_tornEdgeCache);
 }
 
 void CaptureWidget::drawInactiveRegion(QPainter* painter)

@@ -708,6 +708,17 @@ Veuillez résoudre ce problème manuellement depuis le fichier de configuration.
     </message>
 </context>
 <context>
+    <name>TornEdgeTool</name>
+    <message>
+        <source>Torn edge</source>
+        <translation>Bord déchiré</translation>
+    </message>
+    <message>
+        <source>Toggle a torn paper edge around the capture</source>
+        <translation>Activer ou désactiver un bord de papier déchiré autour de la capture</translation>
+    </message>
+</context>
+<context>
     <name>CopyTool</name>
     <message>
         <location filename="../../src/tools/copy/copytool.cpp" line="24"/>

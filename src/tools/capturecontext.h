@@ -33,6 +33,8 @@ struct CaptureContext
     // Mode of the capture widget
     bool fullscreen;
     CaptureRequest request = CaptureRequest::GRAPHICAL_MODE;
+    // Torn edge toggled by TornEdgeTool: previewed and exported
+    bool tornEdge = false;
 
     QPixmap selectedScreenshotArea() const;
 };

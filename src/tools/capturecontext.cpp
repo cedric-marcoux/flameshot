@@ -2,13 +2,11 @@
 // SPDX-FileCopyrightText: 2017-2019 Alejandro Sirgo Rica & Contributors
 
 #include "capturecontext.h"
+#include "utils/tornedge.h"
 
 // TODO rename
 QPixmap CaptureContext::selectedScreenshotArea() const
 {
-    if (selection.isNull()) {
-        return screenshot;
-    } else {
-        return screenshot.copy(selection);
-    }
+    QPixmap area = selection.isNull() ? screenshot : screenshot.copy(selection);
+    return tornEdge ? TornEdge::apply(area) : area;
 }

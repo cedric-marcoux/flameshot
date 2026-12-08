@@ -21,6 +21,7 @@
 #include "widgets/capture/selectionwidget.h"
 
 #include <QMessageBox>
+#include <QImage>
 #include <QPointer>
 #include <QTimer>
 #include <QUndoStack>
@@ -148,6 +149,9 @@ private:
     QRect paddedUpdateRect(const QRect& r) const;
     void drawErrorMessage(const QString& msg, QPainter* painter);
     void drawInactiveRegion(QPainter* painter);
+    void drawTornEdge(QPainter* painter);
+    QImage m_tornEdgeCache;
+    QSize m_tornEdgeSize;
     void drawToolsData(bool drawSelection = true);
     void drawObjectSelection();
 

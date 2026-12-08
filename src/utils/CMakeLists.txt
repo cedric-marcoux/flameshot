@@ -16,6 +16,7 @@ target_sources(
           screengrabber.cpp
           monitorpreview.cpp
           confighandler.cpp
+          tornedge.cpp
           systemnotification.cpp
           valuehandler.cpp
           screenshotsaver.cpp
