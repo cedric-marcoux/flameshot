@@ -1,5 +1,45 @@
 # This fork: "Torn edge" tool for Flameshot
 
+## Install the pre-built package (Ubuntu 26.10, amd64)
+
+The package replaces the `flameshot` package of Ubuntu: your settings
+(`~/.config/flameshot`) and your keyboard shortcut stay as they are.
+
+```bash
+wget https://github.com/cedric-marcoux/flameshot/releases/download/v14.0.0-tornedge1/flameshot_14.0.0-4+tornedge1_amd64.deb
+sudo apt install ./flameshot_14.0.0-4+tornedge1_amd64.deb
+# block Ubuntu updates of flameshot, so they don't replace this version
+sudo apt-mark hold flameshot
+# restart Flameshot if it was running
+pkill -x flameshot; flameshot &
+```
+
+It is built from Ubuntu's own `flameshot 14.0.0-4` package plus the changes of this fork, and
+needs Qt 6.11 / glibc 2.43: it only installs on **Ubuntu 26.10**. On another release or
+distribution, [build it from source](#compilation) (branch `torn-edge`).
+
+### Keep the torn edge version
+
+- `sudo apt-mark hold flameshot` is what keeps it: without it, the next `flameshot` update from
+  Ubuntu (a version above `14.0.0-4`) would replace it and the Torn edge button would disappear.
+- With the hold, `sudo apt upgrade` lists flameshot under *"kept back"* / *"retenus"*: that is
+  expected. Do not run `sudo apt-mark unhold flameshot`, and do not install `flameshot` from
+  Ubuntu by name.
+- Check it is still there: `dpkg -l flameshot` shows `hi` and version `14.0.0-4+tornedge1`;
+  `apt-mark showhold` lists `flameshot`.
+- When a new release of this fork is published, install its `.deb` the same way, then run
+  `sudo apt-mark hold flameshot` again (`apt install` of a held package needs
+  `--allow-change-held-packages`).
+
+### Go back to Ubuntu's Flameshot
+
+```bash
+sudo apt-mark unhold flameshot
+sudo apt install --allow-downgrades "flameshot/$(lsb_release -cs)"
+```
+
+## What it adds
+
 > **What this fork adds:** a **Torn edge** tool, like the *Torn edge* effect of
 > [Greenshot](https://getgreenshot.org/). The capture looks like a piece of paper torn out
 > of the screen: its four sides are cut into irregular teeth and it casts a soft shadow.
