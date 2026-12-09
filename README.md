@@ -1,4 +1,40 @@
 # This fork: "Torn edge" tool for Flameshot
+## What it adds
+
+> **What this fork adds:** a **Torn edge** tool, like the *Torn edge* effect of
+> [Greenshot](https://getgreenshot.org/). The capture looks like a piece of paper torn out
+> of the screen: its four sides are cut into irregular teeth and it casts a soft shadow.
+> Everything around the paper is transparent, so the result can be pasted on any background.
+
+<p align="center">
+  <img src="data/img/preview/tornEdge.png" alt="A capture with the torn edge effect, pasted on a light and on a dark background" />
+</p>
+
+## How to use it
+
+<p align="center">
+  <img src="data/img/preview/tornEdgeButton.png" alt="Flameshot toolbar with the new Torn edge button, right after Invert" />
+</p>
+
+1. Take a capture as usual (`flameshot gui`) and select the area.
+2. Click the **Torn edge** button (a sheet of paper with a torn bottom, right after *Invert*),
+   or press **E**.
+   - It is a **toggle**: the button stays highlighted and the effect is shown **live** around
+     the selection, following it when you move or resize it. Click it again (or press E) to
+     remove it.
+   - Your current drawing tool stays selected: you can keep annotating.
+3. **Copy**, **Save**, **Open with** or **Pin**: the exported image has the torn edge, exactly
+   as previewed.
+
+## What the effect does
+
+| | |
+|---|---|
+| Teeth | on all four sides, up to 12 px deep, one every 10 to 20 px |
+| Same size, same teeth | the teeth only depend on the size of the selection, so the preview does not flicker and the export matches it |
+| Shadow | soft, 60 % black, 5 px towards the bottom-right |
+| Around the paper | transparent (PNG alpha) |
+| HiDPI | all values scale with the screen's device pixel ratio |
 
 ## Install the pre-built package (Ubuntu 26.10, amd64)
 
@@ -37,43 +73,6 @@ distribution, [build it from source](#compilation) (branch `torn-edge`).
 sudo apt-mark unhold flameshot
 sudo apt install --allow-downgrades "flameshot/$(lsb_release -cs)"
 ```
-
-## What it adds
-
-> **What this fork adds:** a **Torn edge** tool, like the *Torn edge* effect of
-> [Greenshot](https://getgreenshot.org/). The capture looks like a piece of paper torn out
-> of the screen: its four sides are cut into irregular teeth and it casts a soft shadow.
-> Everything around the paper is transparent, so the result can be pasted on any background.
-
-<p align="center">
-  <img src="data/img/preview/tornEdge.png" alt="A capture with the torn edge effect, pasted on a light and on a dark background" />
-</p>
-
-## How to use it
-
-<p align="center">
-  <img src="data/img/preview/tornEdgeButton.png" alt="Flameshot toolbar with the new Torn edge button, right after Invert" />
-</p>
-
-1. Take a capture as usual (`flameshot gui`) and select the area.
-2. Click the **Torn edge** button (a sheet of paper with a torn bottom, right after *Invert*),
-   or press **E**.
-   - It is a **toggle**: the button stays highlighted and the effect is shown **live** around
-     the selection, following it when you move or resize it. Click it again (or press E) to
-     remove it.
-   - Your current drawing tool stays selected: you can keep annotating.
-3. **Copy**, **Save**, **Open with** or **Pin**: the exported image has the torn edge, exactly
-   as previewed.
-
-## What the effect does
-
-| | |
-|---|---|
-| Teeth | on all four sides, up to 12 px deep, one every 10 to 20 px |
-| Same size, same teeth | the teeth only depend on the size of the selection, so the preview does not flicker and the export matches it |
-| Shadow | soft, 60 % black, 5 px towards the bottom-right |
-| Around the paper | transparent (PNG alpha) |
-| HiDPI | all values scale with the screen's device pixel ratio |
 
 ## Where it is
 
